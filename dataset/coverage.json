@@ -1,0 +1,58 @@
+{
+  "primary_paper_backbone": "Qwen2.5-7B-Instruct",
+  "backbones": [
+    {
+      "id": "qwen2.5-7b-instruct",
+      "display_name": "Qwen2.5-7B-Instruct",
+      "paper_role": "primary main-table backbone"
+    },
+    {
+      "id": "qwen2.5-72b-instruct",
+      "display_name": "Qwen2.5-72B-Instruct",
+      "paper_role": "cross-backbone release artifact"
+    },
+    {
+      "id": "llama-3.1-8b-instruct",
+      "display_name": "Llama-3.1-8B-Instruct",
+      "paper_role": "cross-backbone release artifact"
+    },
+    {
+      "id": "llama-3.3-70b-instruct",
+      "display_name": "Llama-3.3-70B-Instruct",
+      "paper_role": "cross-backbone release artifact"
+    },
+    {
+      "id": "gpt-4.1",
+      "display_name": "GPT-4.1",
+      "paper_role": "cross-backbone release artifact"
+    }
+  ],
+  "retrievers": ["bm25", "bge", "splade"],
+  "candidate_systems": [
+    "original",
+    "csqe",
+    "genqr",
+    "genqr_ensemble",
+    "lamer",
+    "mugi",
+    "qa_expand",
+    "query2doc_cot",
+    "query2doc_fs",
+    "query2doc_zs",
+    "query2e"
+  ],
+  "regimes": {
+    "trec-dl": ["trecdl2019", "trecdl2020", "dlhard"],
+    "beir": ["scifact", "arguana", "trec-covid", "fiqa", "dbpedia-entity", "trec-news"],
+    "bright": [
+      "bright-biology",
+      "bright-earth-science",
+      "bright-economics",
+      "bright-psychology",
+      "bright-robotics",
+      "bright-stackoverflow",
+      "bright-sustainable-living"
+    ]
+  }
+}
+

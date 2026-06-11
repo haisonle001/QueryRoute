@@ -1,0 +1,106 @@
+paper/
+querygym/
+src/selectors/data
+
+# Dataset artifacts (mirrored on Hugging Face Hub: haisonle001/QueryRoute)
+dataset/.cache
+dataset/.cache/huggingface
+dataset/judge_labels
+dataset/oracle_labels
+dataset/qpp_features
+dataset/reformulators
+dataset/router
+
+# Claude Code
+.claude/
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+MANIFEST
+.installed.cfg
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+__pypackages__/
+
+# Distribution / packaging
+/build/
+/dist/
+/develop-eggs/
+/downloads/
+/eggs/
+/lib/
+/lib64/
+/parts/
+/sdist/
+/var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Testing / coverage
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Large data / index / result artifacts
+/results/
+/indices/
+/datasets/
+/scratch/
+/outputs/
+/out/
+*.run
+*.eval.txt
+query_expansion_results/
+queries_10.tsv
+queries_all.tsv
+output.tsv
+reformulated_queries.tsv
+
+# Temp files
+tmp/
+querygym/tmpmaqtrmln/
