@@ -72,12 +72,43 @@ from `router/results/<backbone>/infer_eval_<dataset>[_bge|_splade].json`
 
 ## Known caveats
 
-- **GPT-4.1 BEIR judge runs** (`SciFact`, `ArguAna`, `TREC-COVID`, `FiQA`,
-  `DBPedia`, `TREC-News` columns of the GPT-4.1 `LLM-judge | DeepseekV3` row
-  in BENCHMARK.md) are computed from `infer_eval_*.json` files flagged
-  `stale-before-beir-loader-fix` in the underlying results — treat as
-  provisional pending re-evaluation with the fixed BEIR loader. GPT-4.1 DL
-  and BRIGHT judge cells are from `complete-json-fresh` runs.
+- **`SoftOracle (Judge)` (LLM-as-judge) is degenerate for most
+  backbone/regime combinations**, due to a directory-naming mismatch between
+  the pointwise and listwise judge-qrels loaders. `compute_baselines()` in
+  `src/selectors/routellm_infer_evaluate.py` picks the judge's preferred
+  candidate from per-candidate judge scores returned by
+  `load_beir_query2doc()` / `load_bright_query2doc()` in
+  `src/evaluation/evaluate_local.py`. Those loaders default to
+  `judge="deepseek", variant=""`, i.e. they read
+  `<dataset>_modified_qrels_deepseek/`. For most backbone/dataset
+  combinations only the listwise variant,
+  `<dataset>_modified_qrels_lw_deepseek/`, exists (see
+  [ARTIFACT_SCHEMA.md](ARTIFACT_SCHEMA.md#judge_labelsbackbone-dataset_modified_qrels_)).
+  When the pointwise directory is missing, the loader falls back to empty
+  judge metrics, so every candidate gets `judge_DCG10 = 0` and
+  `compute_baselines()` picks the same fixed candidate for every query —
+  `SoftOracle (Judge)` then has `selection_entropy = 0` and is numerically
+  identical to `Majority`/`Best-single (fixed)`.
+
+  The [Decision Quality](../BENCHMARK.md#decision-quality) section in
+  BENCHMARK.md uses `selection_entropy >= 0.0005` (query-weighted, per
+  backbone × regime) as the test for "genuine" judge data. The current
+  status across the 5 backbones with `infer_eval_*.json` results:
+
+  | Backbone | TREC DL | BEIR | BRIGHT |
+  |---|---|---|---|
+  | Qwen2.5-7B-Instruct | genuine | genuine | degenerate |
+  | GPT-4.1 | genuine | genuine | degenerate |
+  | Llama-3.1-8B-Instruct | degenerate | degenerate | degenerate |
+  | Qwen2.5-72B-Instruct | degenerate | genuine | (no data) |
+  | Llama-3.1-70B-Instruct | genuine | degenerate | (no data) |
+
+  To fix a degenerate cell, either (a) rerun
+  `routellm_infer_evaluate.py` with the loaders pointed at
+  `<dataset>_modified_qrels_lw_deepseek/` (`variant="lw"`) for the affected
+  BEIR datasets, or (b) generate the missing pointwise
+  `<dataset>_modified_qrels_deepseek/` qrels (BRIGHT has no pointwise judge
+  qrels for any backbone).
 - **`oracle_labels/`** directories are present but empty; oracle labels are
   derivable from the action-outcome matrix as described above.
 - **BEIR BGE/SPLADE judge transfer** is not available — only TREC DL has

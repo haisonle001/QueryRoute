@@ -181,6 +181,38 @@ selector/strategy:
 `avg_ndcg` for each strategy is the value reported (as a percentage) in
 BENCHMARK.md.
 
+### Decision-quality fields
+
+Each entry in `"results"` also carries selection-behavior diagnostics, used
+by the [Decision Quality](../BENCHMARK.md#decision-quality) section of
+BENCHMARK.md and reproduced by
+[`examples/decision_quality_summary.py`](../examples/decision_quality_summary.py):
+
+| Field | Meaning |
+|---|---|
+| `accuracy` | Fraction of queries where the selector picks an oracle-best candidate ("SelAcc"). |
+| `near_oracle_005` | Fraction of queries within 0.05 nDCG@10 of the oracle ("Near-Or"). |
+| `mean_regret`, `median_regret`, `p95_regret`, `max_regret` | Per-query nDCG@10 gap to the oracle ("Regret"; lower is better). |
+| `zero_regret_pct` | Fraction of queries with zero regret. |
+| `gap_closed` | Fraction of the Original→Oracle nDCG@10 gap recovered ("GapCl"). |
+| `help_pct`, `hurt_pct`, `strong_pct` | Fraction of queries better / worse / much-better than the Original query. |
+| `selection_entropy` | Entropy of the selector's chosen-candidate distribution ("Entropy"); `0` means the selector always picks the same candidate. |
+| `max_method_share` | Share of queries routed to the most-frequently-chosen candidate. |
+| `pairwise_accuracy_micro`, `pairwise_accuracy_macro` | Pairwise accuracy of the induced ranking vs. the true per-query utility ordering ("PW-Acc"). |
+| `kendall_tau`, `pearson`, `spearman` | Rank/linear correlation between the selector's per-candidate scores and true utility; `null` for fixed policies that don't produce per-candidate scores. |
+| `method_distribution` | Dict of `candidate -> fraction of queries routed to it`. |
+
+A top-level `"per_method_baselines"` list (alongside `"results"`) gives the
+corpus-level `avg_ndcg` for each fixed candidate, used to derive
+`Best-single (fixed)` / `Majority (<method>)`.
+
+**Caveat:** `SoftOracle (Judge)` (`"LLM-as-judge"` in BENCHMARK.md) is
+degenerate (`selection_entropy == 0`, identical to `Majority`) for most
+backbone/dataset combinations due to a judge-qrels directory naming
+mismatch — see
+[REPRODUCTION.md#known-caveats](REPRODUCTION.md#known-caveats) for the root
+cause and which combinations are affected.
+
 ## `oracle_labels/{bm25,bge,splade}/`
 
 These directories currently exist but are **empty**. The oracle label
