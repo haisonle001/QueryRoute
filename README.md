@@ -1,6 +1,9 @@
-# QueryRoute
+# QueryRoute 
+
+[![Dataset](https://img.shields.io/badge/🤗%20Dataset-QueryRoute-yellow)](https://huggingface.co/datasets/haisonle001/QueryRoute)
 
 QueryRoute is a resource and benchmark for query reformulation selection. It turns LLM-based query reformulation into a read-only decision problem: for each original query, a selector chooses one candidate from a fixed pool of query variants, and the benchmark evaluates that choice against frozen ranked lists, retrieval scores, oracle labels, QPP features, and optional judge labels.
+
 
 See [BENCHMARK.md](BENCHMARK.md) for full result tables.
 
